@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+<section id="portfolio">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-heading">Advisory Work</h2>
+        <h3 class="section-subheading text-muted">Recent fractional CTO and advisory roles through Ideonate.</h3>
+      </div>
+    </div>
+    <div class="row">
+      {projects.map(({ id, data }) => (
+        <div class="col-md-4 col-sm-6 portfolio-item">
+          <a href={`#project-${id}`} class="portfolio-link">
+            <div class="portfolio-hover">
+              <div class="portfolio-hover-content"><i class="fa fa-plus fa-3x"></i></div>
+            </div>
+            <img src={`/img/portfolio/${data.thumbnail}`} class="img-responsive img-centered" alt="" />
+          </a>
+          <div class="portfolio-caption">
+            <h4>{data.title}</h4>
+            <p class="text-muted">{data.subtitle}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{rendered.map(({ p: { id, data }, Content }) => (
+  <div class="portfolio-modal modal fade" id={`project-${id}`} tabindex="-1" role="dialog" aria-label={data.title}>
+    <div class="modal-content">
+      <div class="close-modal" data-dismiss="modal"><div class="lr"><div class="rl"></div></div></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-lg-offset-2">
+            <div class="modal-body">
+              <h2>{data.title}</h2>
+              <hr class="star-primary" />
+              <img src={`/img/portfolio/${data.img}`} class="img-responsive img-centered" alt={data.alt} />
+              <Content />
+              <ul class="list-inline item-details">
+                <li>Client: <strong>{data.clientUrl ? <a href={data.clientUrl}>{data.client}</a> : data.client}</strong></li>
+                <li>Date: <strong>{data.projectDate}</strong></li>
+                <li>Service: <strong>{data.category}</strong></li>
+              </ul>
+              <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+))}

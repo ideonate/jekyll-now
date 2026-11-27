@@ -1,0 +1,22 @@
+---
+import { site } from '../site';
+---
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <span class="copyright">Copyright &copy; {site.title} {new Date().getFullYear()}</span>
+      </div>
+      <div class="col-md-4">
+        <ul class="list-inline social-buttons">
+          {site.social.map((s) => <li><a href={s.url} aria-label={s.icon}><i class={`fa fa-${s.icon}`}></i></a></li>)}
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <ul class="list-inline quicklinks">
+          <li><a href="/credits/">Photo and Media Credits</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

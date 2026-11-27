@@ -1,0 +1,38 @@
+---
+import { site } from '../site';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; home?: boolean }
+const { title, home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/img/isolated-layout.svg" />
+    <title>{title ?? site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/css/font-awesome/css/font-awesome.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Kaushan+Script|Droid+Serif:400,700,400italic,700italic|Roboto+Slab:400,100,300,700&display=swap" rel="stylesheet" />
+    <style is:global>
+      html { scroll-behavior: smooth; }
+      section[id] { scroll-margin-top: 60px; }
+      /* Modals are full-screen pages; show them without Bootstrap's JS. */
+      .portfolio-modal.in { display: block; opacity: 1; }
+    </style>
+  </head>
+  <body id="page-top" class="index">
+    <Navbar home={home} />
+    <slot />
+    <Footer />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

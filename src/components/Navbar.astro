@@ -1,0 +1,26 @@
+---
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+const links = [
+  ['ventures', 'Ventures'],
+  ['about', 'About'],
+  ['portfolio', 'Projects'],
+  ['mentoring', 'Mentoring'],
+  ['contact', 'Contact'],
+];
+---
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" aria-label="Toggle navigation">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href={`${prefix}#page-top`}>Ideonate</a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        {links.map(([id, label]) => <li><a href={`${prefix}#${id}`}>{label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</nav>
